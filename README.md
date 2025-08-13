@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flex Living – Reviews Dashboard
+
+## Overview
+This is a **Next.js 15 (App Router)** project for managing and displaying property reviews.
+
+It includes:
+- **Manager Dashboard** at `/dashboard` – Filter, sort, and approve reviews per property.
+- **Public Property Page** at `/property/<listingId>` – Displays only approved reviews.
+- Mocked **Hostaway** reviews seeded locally with SQLite.
+
+---
+
+## Features
+### API Endpoints
+- `GET /api/reviews/hostaway` – All reviews (normalized).
+- `POST /api/reviews/approve` – Approve/unapprove a review.
+- `GET /api/reviews/approved?listingId=...` – Approved reviews for a single property.
+
+### Dashboard
+- Search by listing name, guest name, or review text.
+- **Filter by**:
+  - Approval status (approved/unapproved)
+  - Minimum rating
+  - Channel
+  - Date range
+  - Category
+- **Sort by**:
+  - Date (newest/oldest first)
+  - Rating (highest/lowest first)
+- Approve/unapprove reviews with a single click.
+- **Per-property filtering and sorting** to focus on individual listings.
+- **Spot trends or recurring issues** via category breakdowns and sorting/filtering.
+- View per-property performance summaries with sparklines.
+
+### Property Page
+- Displays average rating.
+- Lists all approved guest reviews.
+- Shows category breakdown if available.
+
+---
+
+## Tech Stack
+- **Frontend:** Next.js 15, TypeScript, TailwindCSS
+- **Database:** Prisma + SQLite
+- **Validation:** Zod-ready normalization (kept simple for demo)
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
+### 1. Clone & Install
 ```bash
+git clone <your-repo-url>
+cd <your-project-folder>
+npm install
+
+### 2. Environment Setup
+###Create a .env file in the project root and add:
+
+DATABASE_URL="file:./dev.db"
+
+###3. Database Setup
+
+npx prisma migrate dev --name init
+npx prisma db seed
+
+###4.Start Development Server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+###Open the app in your browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Dashboard: http://localhost:3000/dashboard
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Example Property Page: http://localhost:3000/property/<listingId>
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+###Notes
+##If port 3000 is busy, Next.js will choose another (e.g., 3002).
